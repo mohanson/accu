@@ -25,11 +25,10 @@
 ```py
 import itertools
 import secrets
-import typing
 import pabtc.secp256k1
 
 
-def sign(prikey: pabtc.secp256k1.Fr, m: pabtc.secp256k1.Fr) -> typing.Tuple[pabtc.secp256k1.Fr, pabtc.secp256k1.Fr, int]:
+def sign(prikey: pabtc.secp256k1.Fr, m: pabtc.secp256k1.Fr) -> tuple[pabtc.secp256k1.Fr, pabtc.secp256k1.Fr, int]:
     # https://www.secg.org/sec1-v2.pdf
     # 4.1.3 Signing Operation
     for _ in range(64):
@@ -117,7 +116,7 @@ def pubkey(m: pabtc.secp256k1.Fr, r: pabtc.secp256k1.Fr, s: pabtc.secp256k1.Fr, 
 
 再次提醒! 上文中所有出现的代码都公布在 github 上, 这样您可以随时查看, 参考和使用. 如果您有任何问题或需要进一步的帮助, 请随时告诉我!
 
-- [pabtc.ecdsa](https://github.com/libraries/pabtc/blob/master/pabtc/ecdsa.py)
+- [pabtc.secp256k1_ecdsa](https://github.com/libraries/pabtc/blob/master/pabtc/secp256k1_ecdsa.py)
 - [pabtc.secp256k1](https://github.com/libraries/pabtc/blob/master/pabtc/secp256k1.py)
 
 ## 习题
@@ -133,7 +132,7 @@ prikey = pabtc.secp256k1.Fr(1)
 pubkey = pabtc.secp256k1.G * prikey
 m = pabtc.secp256k1.Fr(0x72a963cdfb01bc37cd283106875ff1f07f02bc9ad6121b75c3d17629df128d4e)
 
-r, s, v = pabtc.ecdsa.sign(prikey, m)
-assert pabtc.ecdsa.verify(pubkey, m, r, s)
-assert pabtc.ecdsa.pubkey(m, r, s, v) == pubkey
+r, s, v = pabtc.secp256k1_ecdsa.sign(prikey, m)
+assert pabtc.secp256k1_ecdsa.verify(pubkey, m, r, s)
+assert pabtc.secp256k1_ecdsa.pubkey(m, r, s, v) == pubkey
 ```

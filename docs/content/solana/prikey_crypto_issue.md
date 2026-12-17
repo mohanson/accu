@@ -77,9 +77,9 @@ prikey = pabtc.secp256k1.Fr(1)
 pubkey = pabtc.secp256k1.G * prikey
 msg = pabtc.secp256k1.Fr(0x72a963cdfb01bc37cd283106875ff1f07f02bc9ad6121b75c3d17629df128d4e)
 
-r, s, _ = pabtc.ecdsa.sign(prikey, msg)
-assert pabtc.ecdsa.verify(pubkey, msg, r, +s)
-assert pabtc.ecdsa.verify(pubkey, msg, r, -s)
+r, s, _ = pabtc.secp256k1_ecdsa.sign(prikey, msg)
+assert pabtc.secp256k1_ecdsa.verify(pubkey, msg, r, +s)
+assert pabtc.secp256k1_ecdsa.verify(pubkey, msg, r, -s)
 ```
 
 在上述代码中, 我们使用私钥对一条消息进行了签名, 然后对签名中的 s 值取负号, 发现修改后的签名依然能通过 ecdsa 验证.
