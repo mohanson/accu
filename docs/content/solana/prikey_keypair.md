@@ -46,8 +46,8 @@ idjson = bytearray([
     0xd2, 0x65, 0x1e, 0xd4, 0xb8, 0x85, 0xb5, 0x86, 0x9f, 0x24, 0x1a, 0xed, 0xf0, 0xa5, 0xba, 0x29,
 ])
 
-prikey = pxsol.core.PriKey(idjson[:32])
-pubkey = pxsol.core.PubKey(idjson[32:])
+prikey = pxsol.ed25519_key.PriKey(idjson[:32])
+pubkey = pxsol.ed25519_key.PubKey(idjson[32:])
 assert prikey.pubkey() == pubkey
 print(prikey) # 11111111111111111111111111111112
 print(pubkey) # 6ASf5EcmmEHTgDJ4X4ZT5vT6iHVJBXPg5AN5YoTCpGWt
@@ -84,7 +84,7 @@ print(pxsol.base58.encode(idjson)) # 1111111111111111111111111111111PPm2a2NNZH2E
 ```py
 import pxsol
 
-prikey = pxsol.core.PriKey.base58_decode('11111111111111111111111111111112')
+prikey = pxsol.ed25519_key.PriKey.base58_decode('11111111111111111111111111111112')
 pubkey = prikey.pubkey()
 print(pxsol.base58.encode(prikey.p + pubkey.p))
 # 1111111111111111111111111111111PPm2a2NNZH2EFJ5UkEjkH9Fcxn8cvjTmZDKQQisyLDmA

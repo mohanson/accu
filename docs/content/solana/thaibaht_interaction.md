@@ -19,7 +19,7 @@ import pxsol
 # Enable log
 pxsol.config.current.log = 1
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
 
 program_data = pathlib.Path('target/deploy/pxsol_thaibaht.so').read_bytes()
 program_pubkey = ada.program_deploy(bytearray(program_data))
@@ -41,7 +41,7 @@ import pxsol
 
 def mint(user: pxsol.wallet.Wallet, amount: int) -> None:
     assert user.pubkey.base58() == '6ASf5EcmmEHTgDJ4X4ZT5vT6iHVJBXPg5AN5YoTCpGWt' # Is ada?
-    prog_pubkey = pxsol.core.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
+    prog_pubkey = pxsol.ed25519_key.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
     data_pubkey = prog_pubkey.derive_pda(user.pubkey.p)[0]
     rq = pxsol.core.Requisition(prog_pubkey, [], bytearray())
     rq.account.append(pxsol.core.AccountMeta(user.pubkey, 3))
@@ -60,7 +60,7 @@ def mint(user: pxsol.wallet.Wallet, amount: int) -> None:
 
 
 if __name__ == '__main__':
-    ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(1))
+    ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(1))
     mint(ada, 100)
 ```
 
@@ -72,14 +72,14 @@ if __name__ == '__main__':
 import base64
 import pxsol
 
-def balance(user: pxsol.core.PubKey) -> int:
-    prog_pubkey = pxsol.core.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
+def balance(user: pxsol.ed25519_key.PubKey) -> int:
+    prog_pubkey = pxsol.ed25519_key.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
     data_pubkey = prog_pubkey.derive_pda(user.p)[0]
     info = pxsol.rpc.get_account_info(data_pubkey.base58(), {})
     return int.from_bytes(base64.b64decode(info['data'][0]))
 
 if __name__ == '__main__':
-    ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(1))
+    ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(1))
     print(balance(ada.pubkey))
 ```
 
@@ -92,15 +92,15 @@ import base64
 import pxsol
 
 
-def balance(user: pxsol.core.PubKey) -> int:
-    prog_pubkey = pxsol.core.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
+def balance(user: pxsol.ed25519_key.PubKey) -> int:
+    prog_pubkey = pxsol.ed25519_key.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
     data_pubkey = prog_pubkey.derive_pda(user.p)[0]
     info = pxsol.rpc.get_account_info(data_pubkey.base58(), {})
     return int.from_bytes(base64.b64decode(info['data'][0]))
 
 
-def transfer(user: pxsol.wallet.Wallet, into: pxsol.core.PubKey, amount: int) -> None:
-    prog_pubkey = pxsol.core.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
+def transfer(user: pxsol.wallet.Wallet, into: pxsol.ed25519_key.PubKey, amount: int) -> None:
+    prog_pubkey = pxsol.ed25519_key.PubKey.base58_decode('9SP6msRytNxeHXvW38xHxjsBHspqZERDTMh5Wi8xh16Q')
     upda_pubkey = prog_pubkey.derive_pda(user.pubkey.p)[0]
     into_pubkey = into
     ipda_pubkey = prog_pubkey.derive_pda(into_pubkey.p)[0]
@@ -123,8 +123,8 @@ def transfer(user: pxsol.wallet.Wallet, into: pxsol.core.PubKey, amount: int) ->
 
 
 if __name__ == '__main__':
-    ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(1))
-    bob = pxsol.core.PriKey.int_decode(2).pubkey()
+    ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(1))
+    bob = pxsol.ed25519_key.PriKey.int_decode(2).pubkey()
     transfer(ada, bob, 50)
     print(balance(ada.pubkey))
     print(balance(bob))

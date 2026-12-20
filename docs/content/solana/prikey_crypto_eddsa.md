@@ -169,10 +169,10 @@ import pxsol
 import hashlib
 
 prikey = bytearray.fromhex('833fe62409237b9d62ec77587520911e9a759cec1d19755b7da901b96dca3d42')
-pubkey = pxsol.eddsa.pubkey(prikey)
+pubkey = pxsol.ed25519_eddsa.pubkey(prikey)
 msg = hashlib.sha512(b'abc').digest()
-sig = pxsol.eddsa.sign(prikey, msg)
+sig = pxsol.ed25519_eddsa.sign(prikey, msg)
 assert sig[:32].hex() == 'dc2a4459e7369633a52b1bf277839a00201009a3efbf3ecb69bea2186c26b589'
 assert sig[32:].hex() == '09351fc9ac90b3ecfdfbc7c66431e0303dca179c138ac17ad9bef1177331a704'
-assert pxsol.eddsa.verify(pubkey, msg, sig)
+assert pxsol.ed25519_eddsa.verify(pubkey, msg, sig)
 ```

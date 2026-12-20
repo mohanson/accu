@@ -10,8 +10,8 @@
 import pathlib
 import pxsol
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
-program_pubkey = pxsol.core.PubKey.base58_decode('DVapU9kvtjzFdH3sRd3VDCXjZVkwBR6Cxosx36A5sK5E')
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
+program_pubkey = pxsol.ed25519_key.PubKey.base58_decode('DVapU9kvtjzFdH3sRd3VDCXjZVkwBR6Cxosx36A5sK5E')
 program_data = pathlib.Path('target/deploy/pxsol_ss.so').read_bytes()
 ada.program_update(program_pubkey, program_data)
 ```

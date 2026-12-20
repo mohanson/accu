@@ -18,7 +18,7 @@ Solana 账户的数据结构比较简单, 我们可以通过 rpc 来查询一个
 import json
 import pxsol
 
-prikey = pxsol.core.PriKey.int_decode(1)
+prikey = pxsol.ed25519_key.PriKey.int_decode(1)
 pubkey = prikey.pubkey()  # 6ASf5EcmmEHTgDJ4X4ZT5vT6iHVJBXPg5AN5YoTCpGWt
 result = pxsol.rpc.get_account_info(pubkey.base58(), {})
 print(json.dumps(result, indent=4))

@@ -38,7 +38,7 @@ Solana 的公钥和私钥对是通过 ed25519 算法生成的. 大致生成过�
 ```py
 import pxsol
 
-prikey = pxsol.core.PriKey.base58_decode('11111111111111111111111111111112')
+prikey = pxsol.ed25519_key.PriKey.base58_decode('11111111111111111111111111111112')
 pubkey = prikey.pubkey()
 print(pubkey) # 6ASf5EcmmEHTgDJ4X4ZT5vT6iHVJBXPg5AN5YoTCpGWt
 ```

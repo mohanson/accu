@@ -69,7 +69,7 @@ tx = pxsol.core.Transaction.serialize_decode(bytearray([
     0xca, 0x9a, 0x3b, 0x00, 0x00, 0x00, 0x00,
 ]))
 
-s = pxsol.eddsa.sign(bytearray([0x00] * 31 + [0x01]),  tx.message.serialize())
+s = pxsol.ed25519_eddsa.sign(bytearray([0x00] * 31 + [0x01]),  tx.message.serialize())
 assert s == tx.signatures[0]
 ```
 
@@ -103,5 +103,5 @@ tx = pxsol.core.Transaction.serialize_decode(bytearray([
     0xca, 0x9a, 0x3b, 0x00, 0x00, 0x00, 0x00,
 ]))
 
-assert pxsol.eddsa.verify(tx.message.account_keys[0].p, tx.message.serialize(), tx.signatures[0])
+assert pxsol.ed25519_eddsa.verify(tx.message.account_keys[0].p, tx.message.serialize(), tx.signatures[0])
 ```

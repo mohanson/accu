@@ -30,8 +30,8 @@ import json
 import pxsol
 import random
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
-tmp = pxsol.wallet.Wallet(pxsol.core.PriKey.random())
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
+tmp = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.random())
 
 rq = pxsol.core.Requisition(pxsol.program.System.pubkey, [], bytearray())
 rq.account.append(pxsol.core.AccountMeta(ada.pubkey, 3)) # Funding account
@@ -100,8 +100,8 @@ Ada 心想: 如果可以从我的普通钱包账户确定性的派生出泰铢�
 ```py
 import pxsol
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
-thb = pxsol.core.PubKey.base58_decode('F782pXBcfvHvb8eJfrDtyD7MBtQDfsrihSRjvzwuVoJU')
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
+thb = pxsol.ed25519_key.PubKey.base58_decode('F782pXBcfvHvb8eJfrDtyD7MBtQDfsrihSRjvzwuVoJU')
 pda = thb.derive_pda(ada.pubkey.p)[0]
 print(pda) # HCPe787nPq7TfjeFivP9ZvZwejTAq1PGGzch93qUYeC3
 ```
@@ -115,8 +115,8 @@ print(pda) # HCPe787nPq7TfjeFivP9ZvZwejTAq1PGGzch93qUYeC3
 ```py
 import pxsol
 
-program = pxsol.core.PubKey.base58_decode('3EwjHuke6N6CfWPQdbRayrMUANyEkbondw96n5HJpYja')
-program_data = pxsol.core.PubKey.hex_decode('aa9e796c79af00804caa1acdfca6ba5f17d346a5c4f96db97f9e969fb7d9dc4e')
+program = pxsol.ed25519_key.PubKey.base58_decode('3EwjHuke6N6CfWPQdbRayrMUANyEkbondw96n5HJpYja')
+program_data = pxsol.ed25519_key.PubKey.hex_decode('aa9e796c79af00804caa1acdfca6ba5f17d346a5c4f96db97f9e969fb7d9dc4e')
 assert pxsol.program.LoaderUpgradeable.pubkey.derive_pda(program.p)[0] == program_data
 ```
 

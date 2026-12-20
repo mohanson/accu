@@ -95,7 +95,7 @@ Solana 系统程序的执行方式是"基于账户"的, 系统程序通过修改
 ```py
 import pxsol
 
-pubkey = pxsol.core.PubKey.base58_decode('11111111111111111111111111111111')
+pubkey = pxsol.ed25519_key.PubKey.base58_decode('11111111111111111111111111111111')
 assert pubkey.hex() == '0000000000000000000000000000000000000000000000000000000000000000'
 ```
 

@@ -9,9 +9,9 @@ Solana 是区块链世界的代币流动超级引擎. 凭借其极低的交易�
 ```py
 import pxsol
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(1))
-bob = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(2))
-spl = pxsol.core.PubKey.base58_decode('2CMXJX8arHRsiiZadVheRLTd6uhP7DpbaJ9hRiRMSGcF')
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(1))
+bob = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(2))
+spl = pxsol.ed25519_key.PubKey.base58_decode('2CMXJX8arHRsiiZadVheRLTd6uhP7DpbaJ9hRiRMSGcF')
 
 print(ada.spl_balance(spl)) # [100000000000000000, 9]
 ada.spl_transfer(spl, bob.pubkey, 100 * 10 ** 9)
@@ -35,10 +35,10 @@ import random
 
 pxsol.config.current.log = 1
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(1))
-spl = pxsol.core.PubKey.base58_decode('2CMXJX8arHRsiiZadVheRLTd6uhP7DpbaJ9hRiRMSGcF')
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(1))
+spl = pxsol.ed25519_key.PubKey.base58_decode('2CMXJX8arHRsiiZadVheRLTd6uhP7DpbaJ9hRiRMSGcF')
 
 for _ in range(1000):
-    dst = pxsol.core.PriKey.random().pubkey()
+    dst = pxsol.ed25519_key.PriKey.random().pubkey()
     ada.spl_transfer(spl, dst, 100 * 10 ** 9)
 ```

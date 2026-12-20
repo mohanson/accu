@@ -7,7 +7,7 @@
 > 为了避免读者不停切换页面, 我将待分析的代码复制在了这里.
 
 ```py
-def spl_mint(self, mint: pxsol.core.PubKey, recv: pxsol.core.PubKey, amount: int) -> None:
+def spl_mint(self, mint: pxsol.ed25519_key.PubKey, recv: pxsol.ed25519_key.PubKey, amount: int) -> None:
     # Mint a specified number of tokens and distribute them to self. Note that amount refers to the smallest unit
     # of count, For example, when the decimals of token is 2, you should use 100 to represent 1 token. If the
     # token account does not exist, it will be created automatically.

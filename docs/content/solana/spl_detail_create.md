@@ -7,9 +7,9 @@
 > 为了避免读者不停切换页面, 我将待分析的代码复制在了这里.
 
 ```py
-def spl_create(self, name: str, symbol: str, uri: str, decimals: int) -> pxsol.core.PubKey:
+def spl_create(self, name: str, symbol: str, uri: str, decimals: int) -> pxsol.ed25519_key.PubKey:
     # Create a new token.
-    mint_prikey = pxsol.core.PriKey.random()
+    mint_prikey = pxsol.ed25519_key.PriKey.random()
     mint_pubkey = mint_prikey.pubkey()
     mint_size = pxsol.program.Token.size_extensions_base + pxsol.program.Token.size_extensions_metadata_pointer
     # Helper function to tack on the size of an extension bytes if an account with extensions is exactly the size

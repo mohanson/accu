@@ -8,7 +8,7 @@ import pxsol
 # Switch to mainnet.
 pxsol.config.current = pxsol.config.mainnet
 
-you = pxsol.wallet.Wallet(pxsol.core.PriKey.base58_decode('Put your private key here'))
+you = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.base58_decode('Put your private key here'))
 spl = you.spl_create(9, {
     'metadata': {
         'name': 'PXSOL',
@@ -29,8 +29,8 @@ print(spl) # 6B1ztFd9wSm3J5zD5vmMNEKg2r85M41wZMUW7wXwvEPH
 import pxsol
 
 pxsol.config.current = pxsol.config.mainnet
-you = pxsol.wallet.Wallet(pxsol.core.PriKey.base58_decode('Put your private key here'))
-spl = pxsol.core.PubKey.base58_decode('6B1ztFd9wSm3J5zD5vmMNEKg2r85M41wZMUW7wXwvEPH')
+you = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.base58_decode('Put your private key here'))
+spl = pxsol.ed25519_key.PubKey.base58_decode('6B1ztFd9wSm3J5zD5vmMNEKg2r85M41wZMUW7wXwvEPH')
 you.spl_mint(spl, you, 100000000 * 10 ** 9)
 ```
 

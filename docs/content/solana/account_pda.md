@@ -13,8 +13,8 @@
 ```py
 import pxsol
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
-thb = pxsol.core.PubKey.base58_decode('F782pXBcfvHvb8eJfrDtyD7MBtQDfsrihSRjvzwuVoJU')
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
+thb = pxsol.ed25519_key.PubKey.base58_decode('F782pXBcfvHvb8eJfrDtyD7MBtQDfsrihSRjvzwuVoJU')
 pda = thb.derive_pda(ada.pubkey.p)[0]
 print(pda) # HCPe787nPq7TfjeFivP9ZvZwejTAq1PGGzch93qUYeC3
 ```
@@ -58,7 +58,7 @@ class PubKey:
             data[len(seed)] = i
             hash = bytearray(hashlib.sha256(data).digest())
             # The pda should fall off the ed25519 curve.
-            if not pxsol.eddsa.pt_exists(hash):
+            if not pxsol.ed25519_eddsa.pt_exists(hash):
                 return PubKey(hash), i
         raise Exception
 ```

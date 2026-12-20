@@ -6,7 +6,7 @@
 import base64
 import pxsol
 
-ada = pxsol.wallet.Wallet(pxsol.core.PriKey.int_decode(0x01))
+ada = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.int_decode(0x01))
 
 for e in pxsol.rpc.get_signatures_for_address(ada.pubkey.base58(), {'limit': 32}):
     tx_meta = pxsol.rpc.get_transaction(e['signature'], {'encoding': 'base64'})

@@ -76,7 +76,7 @@ pub fn process_instruction(
 import pxsol
 pxsol.config.current = pxsol.config.mainnet
 
-user = pxsol.wallet.Wallet(pxsol.core.PriKey.base58_decode('Put your private key here'))
+user = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.base58_decode('Put your private key here'))
 with open('target/deploy/pxsol_spl.so', 'rb') as f:
     data = bytearray(f.read())
 mana = user.program_deploy(data)
@@ -105,9 +105,9 @@ print(mana) # HgatfFyGw2bLJeTy9HkVd4ESD6FkKu4TqMYgALsWZnE6
 import pxsol
 pxsol.config.current = pxsol.config.mainnet
 
-user = pxsol.wallet.Wallet(pxsol.core.PriKey.base58_decode('Put your private key here'))
-pubkey_mint = pxsol.core.PubKey.base58_decode('6B1ztFd9wSm3J5zD5vmMNEKg2r85M41wZMUW7wXwvEPH')
-pubkey_mana = pxsol.core.PubKey.base58_decode('HgatfFyGw2bLJeTy9HkVd4ESD6FkKu4TqMYgALsWZnE6')
+user = pxsol.wallet.Wallet(pxsol.ed25519_key.PriKey.base58_decode('Put your private key here'))
+pubkey_mint = pxsol.ed25519_key.PubKey.base58_decode('6B1ztFd9wSm3J5zD5vmMNEKg2r85M41wZMUW7wXwvEPH')
+pubkey_mana = pxsol.ed25519_key.PubKey.base58_decode('HgatfFyGw2bLJeTy9HkVd4ESD6FkKu4TqMYgALsWZnE6')
 pubkey_mana_seed = bytearray([])
 pubkey_mana_auth = pubkey_mana.derive_pda(pubkey_mana_seed)[0]
 user.spl_transfer(pubkey_mint, pubkey_mana_auth, 90000000 * 10**9)

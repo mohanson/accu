@@ -36,7 +36,7 @@ import pxsol
 target = '6ASf5EcmmEHTgDJ4X4ZT5vT6iHVJBXPg5AN5YoTCpGWt'
 
 for _ in range(1 << 32):
-    prikey = pxsol.core.PriKey.random()
+    prikey = pxsol.ed25519_key.PriKey.random()
     pubkey = prikey.pubkey()
     pubkey_base58 = pubkey.base58()
     if pubkey_base58[:2] == target[:2] and pubkey_base58[-2:] == target[-2:]:
